@@ -68,7 +68,7 @@ ALTER TABLE "category" DROP COLUMN "description";
 
 Перевірка: структура таблиці після міграції (`\d category`).
 ```
-<img width="628" height="217" alt="image" src="https://github.com/user-attachments/assets/5ac11953-4f22-43ea-bda1-57ec9962f76e" />
+![Структура таблиці category після видалення стовпця description](screenshots/Screenshot 2026-12-07 225030.png)
 
 ```
 
