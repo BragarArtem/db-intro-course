@@ -68,7 +68,8 @@ ALTER TABLE "category" DROP COLUMN "description";
 
 Перевірка: структура таблиці після міграції (`\d category`).
 ```
-сюди вставте вивід команди
+<img width="628" height="217" alt="image" src="https://github.com/user-attachments/assets/5ac11953-4f22-43ea-bda1-57ec9962f76e" />
+
 ```
 
 `npx prisma migrate status` → `Database schema is up to date!` (4 міграції).
