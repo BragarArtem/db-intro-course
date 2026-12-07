@@ -24,6 +24,7 @@ model customer {
   building    String   @db.VarChar(10)
   phonenumber String   @db.VarChar(20)
   orders      orders[]
+  reviews     review[]
 }
 
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
@@ -35,6 +36,7 @@ model ingredient {
   packsize     Decimal        @db.Decimal(8, 3)
   category     category       @relation(fields: [categoryid], references: [categoryid], onDelete: NoAction, onUpdate: NoAction)
   itemquantity itemquantity[]
+  reviews      review[]
 }
 
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
@@ -100,4 +102,15 @@ model unit {
   unitid   Int        @id @default(autoincrement())
   unitname String     @unique @db.VarChar(20)
   category category[]
+}
+
+model review {
+  reviewid     Int        @id @default(autoincrement())
+  ingredientid Int
+  customerid   Int
+  rating       Int
+  comment      String?
+  createdate   DateTime   @default(now())
+  ingredient   ingredient @relation(fields: [ingredientid], references: [ingredientid])
+  customer     customer   @relation(fields: [customerid], references: [customerid])
 }
